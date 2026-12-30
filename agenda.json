@@ -10,5 +10,10 @@
       "hora": "21:00",
       "nombre": "prueba2"
     }
+  ],
+  "cancelaciones": [
+    {
+      "fecha": "2027-01-03"
+    }
   ]
 }
