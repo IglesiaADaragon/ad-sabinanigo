@@ -86,6 +86,12 @@
     }
     .js .aparece.visible { opacity: 1; transform: none; }
 
+    /* Próximas fechas: tarjetas del mismo ancho que las de cada semana, centradas */
+    .agenda-tarjetas { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; }
+    .agenda-tarjetas > article { flex: 0 0 100%; min-width: 0; overflow-wrap: anywhere; }
+    @media (min-width: 768px) { .agenda-tarjetas > article { flex-basis: calc((100% - 1.5rem) / 2); } }
+    @media (min-width: 1024px) { .agenda-tarjetas > article { flex-basis: calc((100% - 3rem) / 3); } }
+
     /* Preguntas: entran una vez por los lados, alternando izquierda y derecha; el título se queda quieto */
     #primera-visita { overflow-x: clip; }
     @media (prefers-reduced-motion: no-preference) {
@@ -588,9 +594,9 @@
             <p id="proxima-jovenes" class="hidden mt-3 font-semibold text-bosque dark:text-luna"></p>
           </article>
         </div>
-        <div id="agenda" class="hidden mx-auto mt-8 max-w-2xl rounded-3xl border border-bosque/10 bg-white p-8 text-center shadow-suave dark:bg-white/5 dark:backdrop-blur dark:border-white/10">
-          <h3 class="font-titulo text-2xl text-bosque dark:text-luna">Próximas fechas</h3>
-          <ul id="agenda-lista" class="mt-2 space-y-1 text-tinta/70 dark:text-luna/70"></ul>
+        <div id="agenda" class="aparece hidden mt-12">
+          <h3 class="text-center font-titulo text-2xl text-bosque sm:text-3xl dark:text-luna">Próximas fechas</h3>
+          <div id="agenda-lista" class="agenda-tarjetas"></div>
         </div>
         <p class="aparece mt-8 text-center text-tinta/70 dark:text-luna/70">C. de Serrablo, 130 · Sabiñánigo · <a href="#visitanos" class="font-semibold text-bosque underline decoration-dorado underline-offset-4 dark:text-luna">Cómo llegar</a></p>
       </div>
@@ -772,8 +778,15 @@
           </ul>
           <a href="https://www.google.com/maps/search/?api=1&query=C.+de+Serrablo+130%2C+22600+Sabi%C3%B1%C3%A1nigo%2C+Huesca" target="_blank" rel="noopener" class="boton mt-8 inline-block rounded-full bg-bosque px-7 py-3.5 font-semibold text-white hover:bg-bosque-oscuro dark:bg-oro dark:text-noche dark:hover:bg-[#E3C465]">Abrir en Google Maps</a>
           <div class="mt-4 flex flex-wrap gap-3">
-            <button type="button" id="boton-calendario" class="boton rounded-full border border-dorado bg-white px-5 py-3 font-semibold text-bosque-oscuro hover:bg-crema dark:border-oro/60 dark:bg-white/5 dark:text-luna dark:hover:bg-white/10">Añadir el domingo al calendario</button>
+            <button type="button" id="boton-calendario" aria-expanded="false" aria-controls="opciones-calendario" class="boton rounded-full border border-dorado bg-white px-5 py-3 font-semibold text-bosque-oscuro hover:bg-crema dark:border-oro/60 dark:bg-white/5 dark:text-luna dark:hover:bg-white/10">Añadir el domingo al calendario</button>
             <button type="button" id="boton-compartir" class="boton rounded-full border border-dorado bg-white px-5 py-3 font-semibold text-bosque-oscuro hover:bg-crema dark:border-oro/60 dark:bg-white/5 dark:text-luna dark:hover:bg-white/10">Compartir</button>
+          </div>
+          <div id="opciones-calendario" class="hidden mt-4">
+            <p class="text-sm text-tinta/70 dark:text-luna/70">¿Qué calendario usas? El culto ya va relleno: solo tienes que guardarlo.</p>
+            <div class="mt-3 flex flex-wrap gap-3">
+              <a id="calendario-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE" target="_blank" rel="noopener" class="boton rounded-full border border-dorado bg-white px-5 py-3 font-semibold text-bosque-oscuro hover:bg-crema dark:border-oro/60 dark:bg-white/5 dark:text-luna dark:hover:bg-white/10 inline-block">Google Calendar</a>
+              <button type="button" id="calendario-archivo" class="boton rounded-full border border-dorado bg-white px-5 py-3 font-semibold text-bosque-oscuro hover:bg-crema dark:border-oro/60 dark:bg-white/5 dark:text-luna dark:hover:bg-white/10">iPhone, Mac u Outlook</button>
+            </div>
           </div>
           <p id="nota-compartir" role="status" class="mt-3 text-sm text-tinta/70 dark:text-luna/70"></p>
         </div>
@@ -1063,25 +1076,49 @@
     });
 
     // «Añadir al calendario»: un recordatorio para el próximo culto del domingo que no esté suspendido
-    function recordatorioDomingo(instante) {
+    function cultoDomingo(instante) {
       const culto = proximasReuniones(horaDeMadrid(instante)).find(r => r.dia === HORARIOS.domingo.dia);
       const sello = f => f.toISOString().replace(/[-:]/g, '').slice(0, 15);
       const fin = new Date(culto.inicio);
       fin.setUTCHours(...HORARIOS.domingo.fin.split(':').map(Number));
+      return { titulo: `${culto.nombre} · Iglesia AD Sabiñánigo`, inicio: sello(culto.inicio), fin: sello(fin), sello };
+    }
+
+    function recordatorioDomingo(instante) {
+      const { titulo, inicio, fin, sello } = cultoDomingo(instante);
       return [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AD Sabinanigo//Web//ES',
         'BEGIN:VTIMEZONE', 'TZID:Europe/Madrid',
         'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0200', 'DTSTART:19700329T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
         'BEGIN:STANDARD', 'TZOFFSETFROM:+0200', 'TZOFFSETTO:+0100', 'DTSTART:19701025T030000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
         'END:VTIMEZONE',
-        'BEGIN:VEVENT', `UID:culto-${sello(culto.inicio)}@adsabinanigo`, `DTSTAMP:${sello(instante)}Z`,
-        `DTSTART;TZID=Europe/Madrid:${sello(culto.inicio)}`, `DTEND;TZID=Europe/Madrid:${sello(fin)}`,
-        `SUMMARY:${culto.nombre} · Iglesia AD Sabiñánigo`,
+        'BEGIN:VEVENT', `UID:culto-${inicio}@adsabinanigo`, `DTSTAMP:${sello(instante)}Z`,
+        `DTSTART;TZID=Europe/Madrid:${inicio}`, `DTEND;TZID=Europe/Madrid:${fin}`,
+        `SUMMARY:${titulo}`,
         'LOCATION:C. de Serrablo\\, 130\\, 22600 Sabiñánigo\\, Huesca',
         'END:VEVENT', 'END:VCALENDAR', ''
       ].join('\r\n');
     }
-    document.getElementById('boton-calendario').addEventListener('click', () => {
+
+    // Ninguna web puede apuntar sola en el calendario: se abre ya relleno y la persona lo guarda
+    function enlaceGoogle(instante) {
+      const { titulo, inicio, fin } = cultoDomingo(instante);
+      return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
+        action: 'TEMPLATE', text: titulo, dates: `${inicio}/${fin}`, ctz: 'Europe/Madrid',
+        location: 'C. de Serrablo, 130, 22600 Sabiñánigo, Huesca'
+      });
+    }
+    const botonCalendario = document.getElementById('boton-calendario');
+    const opcionesCalendario = document.getElementById('opciones-calendario');
+    const calendarioGoogle = document.getElementById('calendario-google');
+    botonCalendario.addEventListener('click', () => {
+      const abrir = opcionesCalendario.classList.contains('hidden');
+      calendarioGoogle.href = enlaceGoogle(new Date());
+      opcionesCalendario.classList.toggle('hidden', !abrir);
+      botonCalendario.setAttribute('aria-expanded', abrir);
+    });
+    calendarioGoogle.addEventListener('click', () => { calendarioGoogle.href = enlaceGoogle(new Date()); });
+    document.getElementById('calendario-archivo').addEventListener('click', () => {
       const url = URL.createObjectURL(new Blob([recordatorioDomingo(new Date())], { type: 'text/calendar;charset=utf-8' }));
       const enlace = Object.assign(document.createElement('a'), { href: url, download: 'culto-domingo.ics' });
       document.body.append(enlace);
@@ -1194,18 +1231,29 @@
       });
     }
 
+    // Una fecha de la agenda, con el mismo aspecto que las reuniones de cada semana
+    function tarjetaFecha(f) {
+      const nuevo = (etiqueta, clase, texto) => Object.assign(document.createElement(etiqueta), { className: clase, textContent: texto || '' });
+      const tarjeta = nuevo('article', 'rounded-3xl border border-dorado/60 bg-white p-8 shadow-suave dark:bg-white/5 dark:backdrop-blur dark:border-oro/40');
+      const hora = nuevo('p', 'mt-4 font-titulo text-5xl font-semibold lg:text-6xl text-bosque dark:text-luna', `${f.hora} `);
+      hora.append(nuevo('span', 'text-2xl', 'h'));
+      tarjeta.append(nuevo('p', 'text-sm font-semibold uppercase tracking-widest text-dorado-texto dark:text-oro', fechaLarga(f.fecha)), hora);
+      if (f.fin) tarjeta.append(nuevo('p', 'mt-2 text-lg font-semibold text-tinta/70 dark:text-luna/70', `Hasta las ${f.fin} h`));
+      tarjeta.append(nuevo('div', 'separador my-5 h-px bg-dorado/40'), nuevo('h4', 'font-titulo text-2xl text-bosque dark:text-luna', f.nombre));
+      return tarjeta;
+    }
+
     // «Próximas fechas» y la próxima reunión de jóvenes
     function pintarAgenda(ahora) {
       const hoy = soloDia(ahora);
       const extras = AGENDA.extras.filter(f => f.fecha >= hoy).slice(0, 6);
       document.getElementById('agenda').classList.toggle('hidden', !extras.length);
-      document.getElementById('agenda-lista').replaceChildren(...extras.map(f => {
-        const li = document.createElement('li');
-        const cuando = Object.assign(document.createElement('strong'),
-          { className: 'font-semibold text-bosque dark:text-luna', textContent: conMayuscula(fechaLarga(f.fecha)) });
-        li.append(cuando, ` · ${f.hora}${f.fin ? ' – ' + f.fin : ''} h · ${f.nombre}`);
-        return li;
-      }));
+      const lista = document.getElementById('agenda-lista');
+      const firma = JSON.stringify(extras);
+      if (lista.dataset.firma !== firma) { // solo se vuelve a pintar si algo ha cambiado
+        lista.dataset.firma = firma;
+        lista.replaceChildren(...extras.map(tarjetaFecha));
+      }
       const jovenes = proximasReuniones(ahora).find(r => r.semana);
       const linea = document.getElementById('proxima-jovenes');
       linea.textContent = `Próxima: ${fechaLarga(soloDia(jovenes.inicio))}`;
