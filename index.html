@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iglesia Evangélica AD Sabiñánigo · Asambleas de Dios</title>
-  <meta name="description" content="Un espacio de fe, amor y alegría en el corazón del Pirineo. Domingos 11:00 h, martes 08:00 h y sábados 18:00 h en C. de Serrablo, 130.">
+  <meta name="description" content="Un espacio de fe, amor y alegría en el corazón del Pirineo. Domingos 11:00 h, martes 17:00 h y jóvenes el tercer sábado del mes, en C. de Serrablo, 130.">
   <meta name="theme-color" content="#0B531D">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22%230B531D%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22none%22%20stroke%3D%22%23C5A059%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M32%2016v32M22%2026h20%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
   <meta property="og:title" content="Iglesia Evangélica AD Sabiñánigo">
@@ -31,7 +31,7 @@
     "email": "ad.sabinanigo.oficial@gmail.com",
     "telephone": "+34637806985",
     "sameAs": [
-      "https://www.facebook.com/profile.php?id=100079069368865",
+      "https://www.facebook.com/profile.php?id=61598206828034&locale=es_ES",
       "https://www.youtube.com/@IglesiaADSabiñánigo"
     ],
     "address": {
@@ -43,8 +43,7 @@
       "addressCountry": "ES"
     },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "name": "Ayuno y Oración", "dayOfWeek": "https://schema.org/Tuesday", "opens": "08:00", "closes": "16:00" },
-      { "@type": "OpeningHoursSpecification", "name": "Reunión de Jóvenes", "dayOfWeek": "https://schema.org/Saturday", "opens": "18:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "name": "Oración y Estudio bíblico", "dayOfWeek": "https://schema.org/Tuesday", "opens": "17:00", "closes": "21:00" },
       { "@type": "OpeningHoursSpecification", "name": "Culto Dominical", "dayOfWeek": "https://schema.org/Sunday", "opens": "11:00", "closes": "13:00" }
     ]
   }
@@ -267,14 +266,13 @@
     @keyframes dibujar { from { opacity: 0; transform: scaleX(0); } }
     #inicio .animate-ping { animation-duration: 2.8s; }
 
-    /* Quiénes somos: línea del salmo y recuadro de la pastora */
+    /* Quiénes somos: línea del salmo */
     .js #quienes-somos blockquote { position: relative; border-left-color: transparent; }
     .js #quienes-somos blockquote::before {
       content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px;
       background: var(--oro-linea); transform-origin: top; transition: transform 1.8s var(--calma) .4s;
     }
     .dark #quienes-somos blockquote::before { opacity: .6; }
-    .tarjeta-pastora { transition: border-color .6s var(--calma), box-shadow .6s var(--calma); }
 
     /* Horarios: línea separadora y estrella */
     .separador { position: relative; }
@@ -316,7 +314,6 @@
     /* Con ratón: bordes y subrayados (no mueven nada) */
     @media (hover: hover) {
       nav[aria-label="Principal"] a:hover::after { transform: scaleX(1); }
-      #quienes-somos .tarjeta-pastora:hover { border-color: var(--oro-linea); box-shadow: 0 12px 28px -20px rgba(138,106,42,.5); }
       #primera-visita .faq:hover { border-color: var(--oro-linea); }
       .enlace-pie:hover { background-size: 100% 1px; }
     }
@@ -572,20 +569,28 @@
           </article>
           <article style="--espera:.15s" class="aparece rounded-3xl border border-bosque/10 bg-white p-8 shadow-suave dark:bg-white/5 dark:backdrop-blur dark:border-white/10">
             <p class="text-sm font-semibold uppercase tracking-widest text-dorado-texto dark:text-oro">Martes</p>
-            <p class="mt-4 font-titulo text-5xl font-semibold lg:text-6xl text-bosque dark:text-luna"><span data-hora="martes">08:00</span> <span class="text-2xl">h</span></p>
-            <p class="mt-2 text-lg font-semibold text-tinta/70 dark:text-luna/70">Hasta las <span data-fin="martes">16:00</span> h</p>
+            <p class="mt-4 font-titulo text-5xl font-semibold lg:text-6xl text-bosque dark:text-luna"><span data-hora="martesOracion">17:00</span> <span class="text-2xl">h</span></p>
+            <p class="mt-2 text-lg font-semibold text-tinta/70 dark:text-luna/70">Hasta las <span data-fin="martesEstudio">21:00</span> h</p>
             <div class="separador my-5 h-px bg-dorado/40"></div>
-            <h3 class="font-titulo text-2xl text-bosque dark:text-luna">Ayuno y Oración</h3>
-            <p class="mt-2 text-tinta/70 dark:text-luna/70">Empezamos el día buscando a Dios en ayuno y oración.</p>
+            <h3 class="font-titulo text-2xl text-bosque dark:text-luna">Oración y Estudio bíblico</h3>
+            <ul class="mt-2 space-y-1 text-tinta/70 dark:text-luna/70">
+              <li><span data-hora="martesOracion">17:00</span> – <span data-fin="martesOracion">18:00</span> h · Oración</li>
+              <li><span data-hora="martesEstudio">18:00</span> – <span data-fin="martesEstudio">21:00</span> h · Estudio bíblico</li>
+            </ul>
           </article>
           <article style="--espera:.3s" class="aparece rounded-3xl border border-bosque/10 bg-white p-8 shadow-suave dark:bg-white/5 dark:backdrop-blur dark:border-white/10">
-            <p class="text-sm font-semibold uppercase tracking-widest text-dorado-texto dark:text-oro">Sábados</p>
+            <p class="text-sm font-semibold uppercase tracking-widest text-dorado-texto dark:text-oro">Tercer sábado del mes</p>
             <p class="mt-4 font-titulo text-5xl font-semibold lg:text-6xl text-bosque dark:text-luna"><span data-hora="sabado">18:00</span> <span class="text-2xl">h</span></p>
             <p class="mt-2 text-lg font-semibold text-tinta/70 dark:text-luna/70">Hasta las <span data-fin="sabado">20:00</span> h</p>
             <div class="separador my-5 h-px bg-dorado/40"></div>
             <h3 class="font-titulo text-2xl text-bosque dark:text-luna">Reunión de Jóvenes</h3>
             <p class="mt-2 text-tinta/70 dark:text-luna/70">Un espacio para que los jóvenes compartan la fe y la amistad.</p>
+            <p id="proxima-jovenes" class="hidden mt-3 font-semibold text-bosque dark:text-luna"></p>
           </article>
+        </div>
+        <div id="agenda" class="hidden mx-auto mt-8 max-w-2xl rounded-3xl border border-bosque/10 bg-white p-8 text-center shadow-suave dark:bg-white/5 dark:backdrop-blur dark:border-white/10">
+          <h3 class="font-titulo text-2xl text-bosque dark:text-luna">Próximas fechas</h3>
+          <ul id="agenda-lista" class="mt-2 space-y-1 text-tinta/70 dark:text-luna/70"></ul>
         </div>
         <p class="aparece mt-8 text-center text-tinta/70 dark:text-luna/70">C. de Serrablo, 130 · Sabiñánigo · <a href="#visitanos" class="font-semibold text-bosque underline decoration-dorado underline-offset-4 dark:text-luna">Cómo llegar</a></p>
       </div>
@@ -606,16 +611,6 @@
           <p>Somos una iglesia cristiana evangélica en Sabiñánigo. Nos reunimos para adorar a Dios, aprender de la Biblia y caminar juntos como familia.</p>
           <p>Formamos parte de <a href="https://adhuesca.org/" target="_blank" rel="noopener" class="font-semibold text-bosque underline decoration-dorado underline-offset-4 dark:text-luna">Asambleas de Dios de Huesca</a>, una obra que nació en diciembre de 1995 y que pertenece a las Asambleas de Dios de España.</p>
           <p>Nuestro deseo es que cada persona que cruce la puerta, venga de donde venga, se sienta bienvenida, escuchada y acompañada.</p>
-          <!-- Pastora -->
-          <div class="tarjeta-pastora flex items-center gap-4 rounded-2xl border border-dorado/40 bg-crema px-5 py-4 dark:border-oro/30 dark:bg-white/5">
-            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-bosque-claro text-bosque dark:bg-white/10 dark:text-oro">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 5.500a3 3 0 0 1 0 5.800M18 14.500c1.800.9 3 2.900 3 5.500"/></svg>
-            </span>
-            <p class="leading-snug">
-              <span class="block text-xs font-semibold uppercase tracking-[.2em] text-dorado-texto dark:text-oro">Pastora</span>
-              <span class="mt-1 block font-titulo text-xl text-bosque dark:text-luna">Doris</span>
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -733,7 +728,7 @@
             </button>
           </h3>
           <div id="respuesta-4" role="region" aria-labelledby="pregunta-4" class="faq-panel">
-            <div><p class="px-5 pb-6 leading-relaxed sm:text-lg text-tinta/80 sm:px-7 dark:text-luna/80">¡Claro! Toda la familia es bienvenida. Los domingos a las <span data-hora="domingo">11:00</span>&nbsp;h, mientras los padres están en el culto, los niños a partir de los 5&nbsp;años pueden ir a la Escuela Dominical: un salón con su profesora, que les da enseñanzas bíblicas. Si los padres quieren estar en el salón, pueden hacerlo sin problema. Y los sábados a las <span data-hora="sabado">18:00</span>&nbsp;h tenemos la Reunión de Jóvenes.</p></div>
+            <div><p class="px-5 pb-6 leading-relaxed sm:text-lg text-tinta/80 sm:px-7 dark:text-luna/80">¡Claro! Toda la familia es bienvenida. Los domingos a las <span data-hora="domingo">11:00</span>&nbsp;h, mientras los padres están en el culto, los niños a partir de los 5&nbsp;años pueden ir a la Escuela Dominical: un salón con su profesora, que les da enseñanzas bíblicas. Si los padres quieren estar en el salón, pueden hacerlo sin problema. Los jóvenes tienen además su propia reunión el tercer sábado de cada mes, a las <span data-hora="sabado">18:00</span>&nbsp;h.</p></div>
           </div>
         </div>
         <div style="--espera:0.4s" class="faq aparece rounded-2xl border border-bosque/10 bg-white shadow-suave dark:border-white/10 dark:bg-white/5 dark:backdrop-blur">
@@ -772,8 +767,8 @@
           </address>
           <ul class="mt-5 space-y-1 text-tinta/70 dark:text-luna/70">
             <li>Domingos · <span data-hora="domingo">11:00</span> – <span data-fin="domingo">13:00</span> h</li>
-            <li>Martes · <span data-hora="martes">08:00</span> – <span data-fin="martes">16:00</span> h</li>
-            <li>Sábados · <span data-hora="sabado">18:00</span> – <span data-fin="sabado">20:00</span> h</li>
+            <li>Martes · <span data-hora="martesOracion">17:00</span> – <span data-fin="martesEstudio">21:00</span> h</li>
+            <li>Tercer sábado del mes (jóvenes) · <span data-hora="sabado">18:00</span> – <span data-fin="sabado">20:00</span> h</li>
           </ul>
           <a href="https://www.google.com/maps/search/?api=1&query=C.+de+Serrablo+130%2C+22600+Sabi%C3%B1%C3%A1nigo%2C+Huesca" target="_blank" rel="noopener" class="boton mt-8 inline-block rounded-full bg-bosque px-7 py-3.5 font-semibold text-white hover:bg-bosque-oscuro dark:bg-oro dark:text-noche dark:hover:bg-[#E3C465]">Abrir en Google Maps</a>
           <div class="mt-4 flex flex-wrap gap-3">
@@ -889,7 +884,7 @@
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-widest text-dorado dark:text-oro">Síguenos</h2>
         <!-- Facebook -->
-        <a id="enlace-facebook" href="https://www.facebook.com/profile.php?id=100079069368865" target="_blank" rel="noopener noreferrer" class="group mt-4 flex items-center gap-3 hover:text-white">
+        <a id="enlace-facebook" href="https://www.facebook.com/profile.php?id=61598206828034&amp;locale=es_ES" target="_blank" rel="noopener noreferrer" class="group mt-4 flex items-center gap-3 hover:text-white">
           <span class="icono-red grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-dorado transition group-hover:border-dorado group-hover:bg-white/10 dark:text-oro dark:group-hover:border-oro">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.9.3-1.500 1.600-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.4H8.200v3h2.500V21Z"/></svg>
           </span>
@@ -908,7 +903,16 @@
             <span class="block text-xs text-white/60">Canal de la iglesia</span>
           </span>
         </a>
-        <p class="mt-3"><a href="https://adhuesca.org/" target="_blank" rel="noopener" class="enlace-pie hover:text-white">Iglesia madre: adhuesca.org</a></p>
+        <!-- Iglesia madre -->
+        <a href="https://adhuesca.org/" target="_blank" rel="noopener" class="group mt-4 flex items-center gap-3 hover:text-white">
+          <span class="icono-red grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-dorado transition group-hover:border-dorado group-hover:bg-white/10 dark:text-oro dark:group-hover:border-oro">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.500 12 21c-2.400-2.500-3.600-5.500-3.600-9S9.600 5.500 12 3Z"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-medium">AD Huesca</span>
+            <span class="block text-xs text-white/60">Nuestra iglesia madre</span>
+          </span>
+        </a>
       </div>
     </div>
     <div class="border-t border-white/10 px-5 py-6 text-center text-sm">
@@ -961,21 +965,19 @@
        Al cambiar algo aquí, revisa también los dos textos para buscadores del principio del archivo
        (la descripción y "openingHoursSpecification"). */
     const HORARIOS = {
-      domingo: { dia: 0, hora: '11:00', fin: '13:00', nombre: 'Culto Dominical' },
-      martes:  { dia: 2, hora: '08:00', fin: '16:00', nombre: 'Ayuno y Oración' },
-      sabado:  { dia: 6, hora: '18:00', fin: '20:00', nombre: 'Reunión de Jóvenes', corto: 'Jóvenes' }
+      domingo:       { dia: 0, hora: '11:00', fin: '13:00', nombre: 'Culto Dominical' },
+      martesOracion: { dia: 2, hora: '17:00', fin: '18:00', nombre: 'Oración' },
+      martesEstudio: { dia: 2, hora: '18:00', fin: '21:00', nombre: 'Estudio bíblico' },
+      // «semana: 3» = solo el tercer sábado de cada mes
+      sabado:        { dia: 6, hora: '18:00', fin: '20:00', nombre: 'Reunión de Jóvenes', corto: 'Jóvenes', semana: 3 }
     };
 
-    /* ===== AVISOS: lo que se sale de lo habitual. Se ven en la portada y en «Horarios» desde el día
-       «desde» hasta el día «hasta» (los dos incluidos) y después desaparecen solos. Fechas: 'año-mes-día'.
-       Opcionales: «suspende» (ese día no hay la reunión habitual) y «reunion» (una reunión especial).
-       Para añadir uno, copia un ejemplo entre los corchetes de abajo y cambia los datos:
-       { desde: '2027-01-04', hasta: '2027-01-10', texto: 'Este domingo no hay culto.', suspende: '2027-01-10' },
-       { desde: '2027-12-18', hasta: '2027-12-25', texto: 'Culto de Navidad el sábado 25.',
-         reunion: { fecha: '2027-12-25', hora: '11:00', nombre: 'Culto de Navidad' } },
-    */
-    const AVISOS = [
-    ];
+    /* ===== AGENDA: lo que se sale del horario de siempre. NO se escribe aquí: está en el archivo
+       agenda.json y se edita desde Pages CMS.
+       «extras»: reuniones con fecha (un culto de más, o una que cambia de día).
+       «cancelaciones»: días sin las reuniones de siempre; el aviso se ve en la portada y en «Horarios»
+       los seis días anteriores y ese mismo día. Lo que ya ha pasado desaparece solo. */
+    const AGENDA = { extras: [], cancelaciones: [] };
 
     document.querySelectorAll('[data-hora]').forEach(el => { el.textContent = HORARIOS[el.dataset.hora].hora; });
     document.querySelectorAll('[data-fin]').forEach(el => { el.textContent = HORARIOS[el.dataset.fin].fin; });
@@ -1132,21 +1134,43 @@
 
     const soloDia = f => f.toISOString().slice(0, 10); // 'año-mes-día' según el reloj de España
 
-    // Reuniones que vienen, de la más cercana a la más lejana: las habituales (saltando las suspendidas) y las especiales
+    // Lee agenda.json y descarta lo que esté mal escrito, para que un despiste no rompa la web
+    function leerAgenda(datos) {
+      const lista = x => (Array.isArray(x) ? x.filter(Boolean) : []);
+      const dia = x => (/^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x)) ? x : '');
+      const hora = x => (/^([01]?\d|2[0-3]):[0-5]\d$/.test(String(x || '').trim()) ? String(x).trim().padStart(5, '0') : '');
+      const texto = x => String(x || '').trim();
+      const porFecha = (a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || ''));
+      return {
+        extras: lista(datos && datos.extras)
+          .map(f => ({ fecha: dia(f.fecha), hora: hora(f.hora), fin: hora(f.fin), nombre: texto(f.nombre) }))
+          .filter(f => f.fecha && f.hora && f.nombre).sort(porFecha),
+        cancelaciones: lista(datos && datos.cancelaciones)
+          .map(c => ({ fecha: dia(c.fecha), aviso: texto(c.aviso) }))
+          .filter(c => c.fecha).sort(porFecha)
+      };
+    }
+
+    const formatoFecha = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const fechaLarga = dia => formatoFecha.format(new Date(`${dia}T00:00:00Z`));
+    const conMayuscula = t => t[0].toUpperCase() + t.slice(1);
+
+    // Reuniones que vienen, de la más cercana a la más lejana: las de siempre (saltando los días sin reunión) y las extra
     function proximasReuniones(ahora) {
-      const suspendidas = new Set(AVISOS.map(a => a.suspende));
+      const sinReunion = new Set(AGENDA.cancelaciones.map(c => c.fecha));
       const habituales = Object.values(HORARIOS).map(r => {
         const [horas, minutos] = r.hora.split(':').map(Number);
         const faltanDias = (r.dia - ahora.getUTCDay() + 7) % 7;
         const inicio = new Date(Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate() + faltanDias, horas, minutos));
-        // Si hoy ya empezó, o ese día está suspendida, cuenta la de la semana siguiente
-        while (inicio <= ahora || suspendidas.has(soloDia(inicio))) inicio.setUTCDate(inicio.getUTCDate() + 7);
+        const otraSemana = () => r.semana && Math.ceil(inicio.getUTCDate() / 7) !== r.semana;
+        // Se pasa a la semana siguiente si ya empezó, si no es la semana del mes que toca o si ese día no hay
+        while (inicio <= ahora || otraSemana() || sinReunion.has(soloDia(inicio))) inicio.setUTCDate(inicio.getUTCDate() + 7);
         return { ...r, inicio };
       });
-      const especiales = AVISOS.filter(a => a.reunion)
-        .map(a => ({ hora: a.reunion.hora, nombre: a.reunion.nombre, inicio: new Date(`${a.reunion.fecha}T${a.reunion.hora}:00Z`) }))
+      const extras = AGENDA.extras
+        .map(f => ({ hora: f.hora, nombre: f.nombre, inicio: new Date(`${f.fecha}T${f.hora}:00Z`) }))
         .filter(r => r.inicio > ahora);
-      return [...habituales, ...especiales].sort((a, b) => a.inicio - b.inicio);
+      return [...habituales, ...extras].sort((a, b) => a.inicio - b.inicio);
     }
 
     function textoProximaReunion(instante) {
@@ -1155,26 +1179,53 @@
       const dias = (Date.parse(soloDia(proxima.inicio)) - Date.parse(soloDia(ahora))) / 86400000;
       const nombreDia = DIAS[proxima.inicio.getUTCDay()];
       const cuando = dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana'
-                   : nombreDia[0].toUpperCase() + nombreDia.slice(1) + (dias < 7 ? '' : ` ${proxima.inicio.getUTCDate()}`);
+                   : conMayuscula(nombreDia) + (dias < 7 ? '' : ` ${proxima.inicio.getUTCDate()}`);
       return `${cuando}, ${proxima.hora} h · ${proxima.corto || proxima.nombre}`;
     }
 
-    // Avisos que tocan hoy
+    // Avisos de los días sin reunión que caen en los próximos seis días
     function pintarAvisos(hoy) {
-      const textos = AVISOS.filter(a => a.desde <= hoy && hoy <= a.hasta).map(a => a.texto);
+      const limite = soloDia(new Date(Date.parse(hoy) + 6 * 86400000));
+      const textos = AGENDA.cancelaciones.filter(c => c.fecha >= hoy && c.fecha <= limite)
+        .map(c => `${conMayuscula(fechaLarga(c.fecha))}: ${c.aviso || 'no hay reunión.'}`);
       document.querySelectorAll('[data-avisos]').forEach(caja => {
         caja.classList.toggle('hidden', !textos.length);
         caja.replaceChildren(...textos.map(t => Object.assign(document.createElement('p'), { textContent: t })));
       });
     }
 
+    // «Próximas fechas» y la próxima reunión de jóvenes
+    function pintarAgenda(ahora) {
+      const hoy = soloDia(ahora);
+      const extras = AGENDA.extras.filter(f => f.fecha >= hoy).slice(0, 6);
+      document.getElementById('agenda').classList.toggle('hidden', !extras.length);
+      document.getElementById('agenda-lista').replaceChildren(...extras.map(f => {
+        const li = document.createElement('li');
+        const cuando = Object.assign(document.createElement('strong'),
+          { className: 'font-semibold text-bosque dark:text-luna', textContent: conMayuscula(fechaLarga(f.fecha)) });
+        li.append(cuando, ` · ${f.hora}${f.fin ? ' – ' + f.fin : ''} h · ${f.nombre}`);
+        return li;
+      }));
+      const jovenes = proximasReuniones(ahora).find(r => r.semana);
+      const linea = document.getElementById('proxima-jovenes');
+      linea.textContent = `Próxima: ${fechaLarga(soloDia(jovenes.inicio))}`;
+      linea.classList.remove('hidden');
+    }
+
     // Se revisa cada 15 segundos y al volver a la pestaña
     function actualizarAviso() {
       const ahora = new Date();
+      const enEspana = horaDeMadrid(ahora);
       document.getElementById('proximo-culto').textContent = textoProximaReunion(ahora);
-      pintarAvisos(soloDia(horaDeMadrid(ahora)));
+      pintarAvisos(soloDia(enEspana));
+      pintarAgenda(enEspana);
     }
     actualizarAviso();
+    // Sin agenda (o si no se puede leer), la web muestra el horario de siempre
+    fetch('agenda.json', { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(datos => { Object.assign(AGENDA, leerAgenda(datos)); actualizarAviso(); })
+      .catch(() => {});
     setInterval(actualizarAviso, 15000);
     document.addEventListener('visibilitychange', actualizarAviso);
 

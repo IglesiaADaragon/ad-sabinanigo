@@ -1,0 +1,53 @@
+content:
+  - name: agenda
+    label: Agenda
+    type: file
+    path: agenda.json
+    operations:
+      delete: false
+    fields:
+      - name: extras
+        label: Cultos extra o que cambian de día
+        type: object
+        list:
+          collapsible:
+            summary: "{fecha} · {nombre}"
+        fields:
+          - name: fecha
+            label: Día
+            type: date
+            required: true
+          - name: hora
+            label: Empieza
+            description: "Así: 18:00"
+            type: string
+            required: true
+            pattern:
+              regex: "^([01]?[0-9]|2[0-3]):[0-5][0-9]$"
+              message: "Escribe la hora así: 18:00"
+          - name: fin
+            label: Termina (se puede dejar vacío)
+            description: "Así: 20:00"
+            type: string
+            pattern:
+              regex: "^(([01]?[0-9]|2[0-3]):[0-5][0-9])?$"
+              message: "Escribe la hora así: 20:00"
+          - name: nombre
+            label: Nombre de la reunión
+            type: string
+            required: true
+      - name: cancelaciones
+        label: Días sin reunión
+        type: object
+        list:
+          collapsible:
+            summary: "{fecha} · {aviso}"
+        fields:
+          - name: fecha
+            label: Día
+            type: date
+            required: true
+          - name: aviso
+            label: Qué avisar
+            description: "Si lo dejas vacío, pondrá: no hay reunión."
+            type: string
