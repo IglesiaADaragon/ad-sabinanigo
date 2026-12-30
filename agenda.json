@@ -1,4 +1,9 @@
 {
-  "extras": [],
-  "cancelaciones": []
+  "extras": [
+    {
+      "fecha": "2027-01-07",
+      "hora": "19:00",
+      "nombre": "Prueba"
+    }
+  ]
 }
